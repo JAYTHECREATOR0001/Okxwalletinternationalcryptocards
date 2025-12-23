@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OKX Wallet | Exclusive Card Issuance</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #000; color: #fff; font-family: 'Inter', sans-serif; }
+        .okx-lime { color: #bcff00; }
+        .bg-okx-lime { background-color: #bcff00; }
+        
+        /* Smooth Horizontal Scroll */
+        .card-wrapper {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 25px;
+            padding: 40px 20px;
+            scrollbar-width: none;
+        }
+        .card-wrapper::-webkit-scrollbar { display: none; }
+
+        .card-box {
+            flex: 0 0 340px;
+            scroll-snap-align: center;
+            background: #111;
+            border: 1px solid #222;
+            border-radius: 30px;
+            padding: 24px;
+            transition: 0.4s ease;
+            position: relative;
+        }
+
+        .card-box:hover {
+            border-color: #bcff00;
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px -12px rgba(188, 255, 0, 0.2);
+        }
+
+        .img-slot {
+            width: 100%;
+            height: 200px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .img-slot img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        #payment-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.95);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .active-modal { display: flex !important; }
+    </style>
+</head>
+<body class="pb-20">
+
+    <nav class="fixed top-0 w-full z-50 bg-black/80 backdrop-blur-lg border-b border-white/10 px-6 py-4 flex justify-between items-center">
+        <div class="flex items-center gap-2">
+            <div class="bg-white w-8 h-8 rounded flex items-center justify-center">
+                <div class="w-5 h-5 bg-black rounded-sm"></div>
+            </div>
+            <span class="text-xl font-black tracking-tighter italic">OKX <span class="okx-lime">CARD</span></span>
+        </div>
+        <div class="flex gap-4 items-center">
+            <span class="hidden md:block text-xs font-bold text-gray-500 uppercase tracking-widest">Live Shopping</span>
+            <button class="bg-white text-black px-6 py-2 rounded-full font-bold text-sm">Wallet</button>
+        </div>
+    </nav>
+
+    <header class="pt-40 px-6 text-center">
+        <h1 class="text-5xl md:text-8xl font-black mb-4 tracking-tighter">SELECT YOUR <span class="okx-lime">TIER.</span></h1>
+        <p class="text-gray-500 max-w-xl mx-auto font-medium">Professional grade crypto debit cards powered by OKX. Instant delivery, global spending.</p>
+    </header>
+
+    <div class="card-wrapper">
+        
+        <div class="card-box">
+            <div class="img-slot">
+                <img src="https://dl.dropboxusercontent.com/scl/fi/v395h01yojv4znh5qafrd/Photo-Dec-23-2025-2-07-11-AM.png?rlkey=brqrlsmbuehu6ck07vrn3wbvz" alt="Card 1">
+            </div>
+            <h3 class="text-xl font-bold">Genesis Blue</h3>
+            <div class="mt-4 space-y-2 text-sm text-gray-400">
+                <p>Card Limit: <b class="text-white">£5,000</b></p>
+                <p>Card Duration: <b class="text-white">12 Months</b></p>
+                <p>Link With: <b class="text-white">OKX App / Google Pay</b></p>
+                <p>Accepted Coin: <b class="text-white">USDT, BTC, ETH</b></p>
+            </div>
+            <div class="mt-6 text-3xl font-black okx-lime">£800</div>
+            <button onclick="startPay(800)" class="w-full bg-okx-lime text-black font-black py-4 rounded-2xl mt-4 hover:opacity-90">GET CARD</button>
+        </div>
+
+        <div class="card-box">
+            <div class="img-slot">
+                <img src="https://dl.dropboxusercontent.com/scl/fi/erj77nnpiuuf8eyfqs63t/Photo-Dec-23-2025-2-07-11-AM-2.png?rlkey=zvyvx7vaabb3f2gaua6jyqxgm" alt="Card 2">
+            </div>
+            <h3 class="text-xl font-bold">Prestige Silver</h3>
+            <div class="mt-4 space-y-2 text-sm text-gray-400">
+                <p>Card Limit: <b class="text-white">£15,000</b></p>
+                <p>Card Duration: <b class="text-white">24 Months</b></p>
+                <p>Link With: <b class="text-white">All Wallets / Apple Pay</b></p>
+                <p>Accepted Coin: <b class="text-white">USDC, SOL, BTC</b></p>
+            </div>
+            <div class="mt-6 text-3xl font-black okx-lime">£1,800</div>
+            <button onclick="startPay(1800)" class="w-full bg-okx-lime text-black font-black py-4 rounded-2xl mt-4 hover:opacity-90">GET CARD</button>
+        </div>
+
+        <div class="card-box">
+            <div class="img-slot">
+                <img src="https://dl.dropboxusercontent.com/scl/fi/ep7xj5qex231bdi63091w/Photo-Dec-23-2025-2-07-11-AM-3.png?rlkey=bspyy19pfaylxu9mqon2083yi" alt="Card 3">
+            </div>
+            <h3 class="text-xl font-bold">Elite Stealth</h3>
+            <div class="mt-4 space-y-2 text-sm text-gray-400">
+                <p>Card Limit: <b class="text-white">£50,000</b></p>
+                <p>Card Duration: <b class="text-white">36 Months</b></p>
+                <p>Link With: <b class="text-white">Direct Web3 Link</b></p>
+                <p>Accepted Coin: <b class="text-white">All Crypto</b></p>
+            </div>
+            <div class="mt-6 text-3xl font-black okx-lime">£2,800</div>
+            <button onclick="startPay(2800)" class="w-full bg-okx-lime text-black font-black py-4 rounded-2xl mt-4 hover:opacity-90">GET CARD</button>
+        </div>
+
+        <div class="card-box">
+            <div class="img-slot" style="filter: hue-rotate(90deg);">
+                <img src="https://dl.dropboxusercontent.com/scl/fi/ep7xj5qex231bdi63091w/Photo-Dec-23-2025-2-07-11-AM-3.png?rlkey=bspyy19pfaylxu9mqon2083yi" alt="Card 4">
+            </div>
+            <h3 class="text-xl font-bold">Founder's Gold</h3>
+            <div class="mt-4 space-y-2 text-sm text-gray-400">
+                <p>Card Limit: <b class="text-white">£100,000</b></p>
+                <p>Card Duration: <b class="text-white">Unlimited</b></p>
+                <p>Link With: <b class="text-white">Concierge Service</b></p>
+                <p>Accepted Coin: <b class="text-white">Any Digital Asset</b></p>
+            </div>
+            <div class="mt-6 text-3xl font-black okx-lime">£3,800</div>
+            <button onclick="startPay(3800)" class="w-full bg-okx-lime text-black font-black py-4 rounded-2xl mt-4 hover:opacity-90">GET CARD</button>
+        </div>
+
+        <div class="card-box">
+            <div class="img-slot" style="filter: brightness(1.5);">
+                <img src="https://dl.dropboxusercontent.com/scl/fi/erj77nnpiuuf8eyfqs63t/Photo-Dec-23-2025-2-07-11-AM-2.png?rlkey=zvyvx7vaabb3f2gaua6jyqxgm" alt="Card 5">
+            </div>
+            <h3 class="text-xl font-bold">Obsidian Tier</h3>
+            <div class="mt-4 space-y-2 text-sm text-gray-400">
+                <p>Card Limit: <b class="text-white">£Unlimited</b></p>
+                <p>Card Duration: <b class="text-white">Lifetime</b></p>
+                <p>Link With: <b class="text-white">Global Nodes</b></p>
+                <p>Accepted Coin: <b class="text-white">BTC / USDT Only</b></p>
+            </div>
+            <div class="mt-6 text-3xl font-black okx-lime">£4,800</div>
+            <button onclick="startPay(4800)" class="w-full bg-okx-lime text-black font-black py-4 rounded-2xl mt-4 hover:opacity-90">GET CARD</button>
+        </div>
+    </div>
+
+    <div id="payment-modal">
+        <div class="bg-white text-black w-full max-w-md rounded-3xl p-8 shadow-2xl mx-4">
+            <div class="flex justify-between items-start mb-8">
+                <div>
+                    <p class="text-xs font-bold text-gray-400 uppercase tracking-widest">Pay with Stripe</p>
+                    <h2 class="text-2xl font-black">Secure Payment</h2>
+                </div>
+                <button onclick="closePay()" class="text-gray-400 hover:text-black text-2xl">✕</button>
+            </div>
+
+            <div class="bg-gray-100 p-6 rounded-2xl mb-6">
+                <div class="flex justify-between mb-2">
+                    <span class="text-gray-500 font-medium">Order Total:</span>
+                    <span id="p-price" class="font-black text-xl">£0</span>
+                </div>
+                <div class="text-[10px] text-gray-400 font-mono" id="p-txn">TXN: --</div>
+            </div>
+
+            <div class="space-y-4">
+                <div class="flex items-center gap-4 bg-gray-50 p-4 rounded-xl border border-gray-200">
+                    <div class="animate-pulse w-3 h-3 rounded-full bg-red-500"></div>
+                    <span class="text-sm font-bold">Invoice expires in: <span id="timer" class="text-red-500">05:00</span></span>
+                </div>
+                
+                <button class="w-full bg-black text-white py-4 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-gray-800 transition-all">
+                    <span>Pay Now</span>
+                </button>
+                <p class="text-center text-[11px] text-gray-400">Cards, Crypto, and Apple Pay accepted via Stripe secure gateway.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let countdown;
+        function startPay(amt) {
+            document.getElementById('p-price').innerText = '£' + amt.toLocaleString();
+            document.getElementById('p-txn').innerText = 'TXN_' + Math.random().toString(36).substr(2, 9).toUpperCase();
+            document.getElementById('payment-modal').classList.add('active-modal');
+            
+            let time = 300;
+            clearInterval(countdown);
+            countdown = setInterval(() => {
+                let m = Math.floor(time / 60);
+                let s = time % 60;
+                document.getElementById('timer').innerText = `${m}:${s < 10 ? '0' : ''}${s}`;
+                if (time <= 0) {
+                    clearInterval(countdown);
+                    startPay(amt); // Refresh transaction
+                }
+                time--;
+            }, 1000);
+        }
+
+        function closePay() {
+            document.getElementById('payment-modal').classList.remove('active-modal');
+            clearInterval(countdown);
+        }
+    </script>
+</body>
+</html>
